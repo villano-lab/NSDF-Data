@@ -117,8 +117,8 @@ GLOSSARY = """
 
 SETUP = """---
 title: "Setting up your computer"
-subtitle: "NSDF-Data student guide 1 — @NAME@ edition"
-date: "Version 23 · 5 November 2026"
+subtitle: "NSDF-Data student guide 2 — @NAME@ edition"
+date: "Version 24 · 12 November 2026"
 ---
 
 ::: tip
@@ -128,6 +128,7 @@ date: "Version 23 · 5 November 2026"
 ## Before you start
 
 - **Time:** about one hour. Most of it is waiting for downloads and installers.
+- **New to Git and GitHub?** Read *Git in five minutes* (guide 1) first. It takes about ten minutes, needs no typing, and explains the words this guide uses (branch, push, remote, pull request) and why Step 8 asks for an invitation. Skip it if you already know them.
 - **You need:** an internet connection, the password for your computer, and about 3 GB of free disk space.
 - **Rule of thumb:** type or paste commands **exactly** as written. Capitals and spaces matter.
 - **What to type, and what not to:** you type only the commands: text in a shaded box, or shaded inline like `git --version`{.cmd}. A checkpoint that says *You should see* describes what the computer prints back: do not type that. The symbol at the start of the line in the terminal (`$`, `>` or `%`) is the prompt the terminal shows you: do not type that either.
@@ -290,8 +291,8 @@ It prints a line that starts with `Installed kernelspec darkmatter_cli_env`.
 
 You will not change the main project. You will save your work on your own **branch**, and for that the lead must give you access:
 
-1. Make a free account at [github.com](https://github.com) if you do not have one.
-2. Send your GitHub username to the project lead. They will add you to the project as a collaborator.
+1. Make a free account at [github.com](https://github.com) if you do not have one (guide 1 shows how).
+2. Send your GitHub username to the project lead. They will add you to the project as a collaborator: you get an email from GitHub, and you must accept it (guide 1 explains what this allows and what it does not).
 3. Once you have accepted the invitation, tell Git your name and email, so your work is labelled as yours. Use your own details:
 
 ```
@@ -393,7 +394,7 @@ When you write, include the step number, the command you typed, and the last few
 
 ## Session Info
 
-Guide version 23, 5 November 2026, @NAME@ edition. Written for beginners; please tell the project lead where a step was unclear, so the guide can be fixed.
+Guide version 24, 12 November 2026, @NAME@ edition. Written for beginners; please tell the project lead where a step was unclear, so the guide can be fixed.
 
 ## Key links
 
@@ -405,8 +406,8 @@ Guide version 23, 5 November 2026, @NAME@ edition. Written for beginners; please
 
 FIRST = """---
 title: "Your first analysis"
-subtitle: "NSDF-Data student guide 2 — @NAME@ edition"
-date: "Version 23 · 23 October 2026"
+subtitle: "NSDF-Data student guide 3 — @NAME@ edition"
+date: "Version 25 · 19 November 2026"
 ---
 
 ::: tip
@@ -518,6 +519,10 @@ Your web browser opens a Jupyter page. Click **File**, then **New**, then **Note
 A notebook is a list of boxes called **cells**. Type code in a cell and press **Shift + Enter** to run it. The result appears under the cell. Press **Enter** (without Shift) to keep typing in the same cell.
 :::
 
+::: tip
+**Prefer VS Code?** You can open and run the same notebook in VS Code instead of the browser, without starting `jupyter lab`. It is optional: *Git in VS Code* (guide 4), Step 8, shows how. If you use it, read "Restart Kernel" below as the **Restart** button in the notebook's toolbar.
+:::
+
 Give your notebook a name: right-click its tab at the top (it says `Untitled.ipynb`) and choose **Rename Notebook**. In the box, replace `Untitled` with `first-analysis-yourname` (keep `.ipynb` at the end) and click **Rename**.
 
 ## Step 4. Load the data and count the traces
@@ -626,7 +631,7 @@ Commit only your notebook. Check the list from `git status` before committing. I
 | What you see | What to do |
 |---|---|
 | `ModuleNotFoundError: No module named 'nsdf_dark_matter'` | You are not in the environment. Run `conda activate darkmatter_cli_env`{.cmd}, then restart the notebook kernel (**Kernel**, then **Restart Kernel**). |
-| `ModuleNotFoundError: No module named 'pulse_io'` (or `'check_environment'`) | The project's library is not installed in this environment, which happens if you have not updated since release 0.9.0. Open @OPEN_TERM@, run `conda activate darkmatter_cli_env`{.cmd}, then `@CD_REPO@`{.cmd} and `python -m pip install -r requirements.txt`{.cmd}, and restart the notebook kernel (**Kernel**, then **Restart Kernel**). *Updating your setup* (guide 7, Step 3) explains it. |
+| `ModuleNotFoundError: No module named 'pulse_io'` (or `'check_environment'`) | The project's library is not installed in this environment, which happens if you have not updated since release 0.9.0. Open @OPEN_TERM@, run `conda activate darkmatter_cli_env`{.cmd}, then `@CD_REPO@`{.cmd} and `python -m pip install -r requirements.txt`{.cmd}, and restart the notebook kernel (**Kernel**, then **Restart Kernel**). *Updating your setup* (guide 5, Step 3) explains it. |
 | `fatal: pathspec '...' did not match any files` when you run `git add` | You are not in the project folder, or the file name is not the one you saved. Open @OPEN_TERM@, run `@CD_REPO@`{.cmd}, then `git status`{.cmd}, and copy the notebook's path exactly as Git prints it into `git add`.@PS_NOTE@ |
 | `IndexError: too many indices for array` | You wrote something like `pulses[1,2,3]`. Put one number in the brackets, for example `pulses[1]`, and run the cell again. |
 | `FileNotFoundError` on the dump folder | The download did not finish, or it went somewhere else. Check the folder in Step 2. |
@@ -792,7 +797,7 @@ When you write, include the step number, the command you typed, and the last few
 
 ## Session Info
 
-Guide version 23, 23 October 2026, @NAME@ edition. Written for beginners; please tell the project lead where a step was unclear.
+Guide version 25, 19 November 2026, @NAME@ edition. Version 25 adds a pointer to running the notebook in VS Code (guide 4, Step 8). Written for beginners; please tell the project lead where a step was unclear.
 
 ## Key links
 
@@ -804,8 +809,8 @@ Guide version 23, 23 October 2026, @NAME@ edition. Written for beginners; please
 
 UPDATE = """---
 title: "Updating your setup"
-subtitle: "NSDF-Data student guide 7 — @NAME@ edition"
-date: "Version 7 · 5 November 2026"
+subtitle: "NSDF-Data student guide 5 — @NAME@ edition"
+date: "Version 8 · 12 November 2026"
 ---
 
 ::: maintenance
@@ -995,7 +1000,7 @@ When you write, include the step number, the command you typed, and the last few
 
 ## Session Info
 
-Guide version 7, 5 November 2026, @NAME@ edition. Written for beginners; please tell the project lead where a step was unclear, so the guide can be fixed.
+Guide version 8, 12 November 2026, @NAME@ edition. Written for beginners; please tell the project lead where a step was unclear, so the guide can be fixed.
 
 ## Key links
 
@@ -1006,25 +1011,25 @@ Guide version 7, 5 November 2026, @NAME@ edition. Written for beginners; please 
 
 GITVSCODE = """---
 title: "Git in VS Code"
-subtitle: "NSDF-Data student guide 9 — @NAME@ edition, optional"
-date: "Version 6 · 28 October 2026"
+subtitle: "NSDF-Data student guide 4 — @NAME@ edition, optional"
+date: "Version 8 · 19 November 2026"
 ---
 
 ::: tip
-**This is guide 9, and it is optional.** It does the same Git steps as the terminal guides, with buttons in VS Code instead of typed commands. If you are happy with the terminal, you do not need this guide. If a screen here does not match what you see, trust the terminal version, and tell your lead which step differed.
+**This is guide 4, and it is optional.** It does the same Git steps as the terminal guides, with buttons in VS Code instead of typed commands. Step 8 also shows how to run your notebooks in VS Code instead of the browser. If you are happy with the terminal, you do not need this guide. If a screen here does not match what you see, trust the terminal version, and tell your lead which step differed.
 :::
 
 ## Before you start
 
-- You finished the setup guide (guide 1) for @NAME@, including Step 8, which made your branch `student-yourname`.
-- You have read *Git in five minutes* (guide 8). It explains the words used here: commit, branch, push, pull request.
+- You finished the setup guide (guide 2) for @NAME@, including Step 8, which made your branch `student-yourname`.
+- You have read *Git in five minutes* (guide 1). It explains the words used here: commit, branch, push, pull request.
 - **Time:** about 15 minutes, plus the install in Step 1 if you do not have VS Code yet.
 
-VS Code uses the Git that guide 1 installed, so nothing else has to be set up.
+VS Code uses the Git that guide 2 installed, so nothing else has to be set up.
 
 ## Step 1. Install VS Code
 
-If you wrote a note in Markdown (guide 3), you already have it: skip to Step 2.
+If you wrote a note in Markdown (guide 6), you already have it: skip to Step 2.
 
 @VSC_INSTALL@
 
@@ -1107,7 +1112,7 @@ This step is `git push` (the first time, `git push -u origin student-yourname`).
 
 ## Step 6. Bring in the newest project changes
 
-The project keeps changing. When *Updating your setup* (guide 7) tells you to bring in the newest changes (its Step 2), you can do that step here instead of typing the two lines. Do all the other steps of guide 7 as written, because they update your environment.
+The project keeps changing. When *Updating your setup* (guide 5) tells you to bring in the newest changes (its Step 2), you can do that step here instead of typing the two lines. Do all the other steps of guide 5 as written, because they update your environment.
 
 1. **Sync first.** Look at the big button in the Source Control tab. If it reads **Sync Changes** with an up-arrow or a down-arrow number (B, C or D in Figure 1), click it (Step 5) so that your branch and GitHub agree before you start. If it is the greyed-out **Commit** (A), or has no number, go on.
 2. Press `@MOD@+Shift+P`. A box opens at the top of the window.
@@ -1126,25 +1131,41 @@ If VS Code reports a **conflict**, or lists files under **Merge Changes** in the
 
 ## Step 7. Open a pull request
 
-When a note or a piece of work is ready for review, open the pull request the way guide 4 (Step 3) shows, on github.com. That route has been tested step by step, and it is the one to use.
+When a note or a piece of work is ready for review, open the pull request the way guide 7 (Step 3) shows, on github.com. That route has been tested step by step, and it is the one to use.
 
 ### Optional: from inside VS Code
 
 VS Code can also open pull requests for you, with an extension made by GitHub.
 
 ::: careful
-This part was written from the extension's own documentation and its list of commands, and has **not yet been tried all the way through on a student's computer**. If a screen differs, stop, and use guide 4 instead.
+This part was written from the extension's own documentation and its list of commands, and has **not yet been tried all the way through on a student's computer**. If a screen differs, stop, and use guide 7 instead.
 :::
 
 1. Press `@MOD@+Shift+X` to open **Extensions**.
 2. Search for `GitHub Pull Requests`{.cmd}. Install the one whose publisher is **GitHub**, with the check mark (verified publisher) next to the name.
 3. A GitHub icon appears in the bar on the left. Click it and choose **Sign in**. A web page opens in your browser: sign in to GitHub there. **Never type your GitHub password into VS Code or into the terminal.**
 4. Your branch will **not** be listed in the extension's view: that view lists pull requests, not branches, so a branch that has no pull request yet does not appear in it. To start one, click the **Create Pull Request** button. It is a **very small icon**, the pull-request symbol with a plus sign on it, at the right end of the title bar of the **Pull Requests** view (the view you open with the GitHub icon in the bar on the left). Move the mouse over it and a label says *Create Pull Request*. Or press `@MOD@+Shift+P`, type `GitHub Pull Requests: Create Pull Request`{.cmd}, and press Enter. The button and the command only appear after you have signed in (point 3) and pushed your branch (Step 5).
-5. A form opens. Check that the **base** is `develop` (it may offer `main`: change it) and that the branch being compared is `student-yourname`. Write the title and the description as guide 4 says, then click **Create**. Your pull request is then listed in the view.
+5. A form opens. Check that the **base** is `develop` (it may offer `main`: change it) and that the branch being compared is `student-yourname`. Write the title and the description as guide 7 says, then click **Create**. Your pull request is then listed in the view.
 
 ![](img/vscode-pull-requests-view.png){width=75%}
 
 **Figure 2.** The **Pull Requests** view of the GitHub extension. The button that starts a pull request is the first icon in the title bar, the pull-request symbol with a plus sign (outlined in red). It is small. The other icons are *Refresh*, *Collapse All* and a menu. Your own branch is not in the list below until its pull request exists.
+
+## Step 8. Optional: run notebooks in VS Code
+
+VS Code can open and run a notebook (`.ipynb` file) itself, so you do not have to start `jupyter lab` and use the browser. It is the same file: you can open it in either one.
+
+::: careful
+This step has **not yet been tried all the way through on a student's computer**. If a screen differs, use the Jupyter route in guide 3 (Step 3) instead.
+:::
+
+1. Press `@MOD@+Shift+X` to open **Extensions**.
+2. Search for `Jupyter`{.cmd} and install the one whose publisher is **Microsoft**. It also installs the **Python** extension. If the **Python** extension is not listed under your installed extensions afterwards, install it the same way.
+3. Make sure the `NSDF-Data` folder is open (Step 2). In the file list on the left, open your notebook, for example `data_analysis/R76/student/yourname/first-analysis-yourname.ipynb`. To make a new one, right-click your own folder there, choose **New File**, and name it `something.ipynb`.
+4. Click **Select Kernel** at the top right of the notebook, choose **Python Environments**, and then **darkmatter_cli_env**. If it is not in the list, press `@MOD@+Shift+P`, type `Developer: Reload Window`{.cmd}, press Enter, and try again. If it is still missing, run the `ipykernel install` line of the setup guide (Step 7) again.
+5. Click in a cell and press **Shift + Enter** to run it. The result appears under the cell. The **+ Code** and **+ Markdown** buttons above the notebook add cells, and `@MOD@+S` saves.
+
+You do not need a terminal running Jupyter. Commit and push the notebook the way Steps 4 and 5 show.
 
 ## The same steps in the terminal
 
@@ -1160,7 +1181,7 @@ This part was written from the extension's own documentation and its list of com
 | `Git: Merge...`{.cmd} with `origin/develop` | `git merge --no-edit origin/develop` |
 | The **Create Pull Request** button of the GitHub extension (Step 7) | `gh pr create --base develop --title "Add note: your title" --body "One sentence on what the note answers."` |
 
-The last row uses the `gh` command, which guide 1 installed and signed in to GitHub in its Step 8. Run it from the `NSDF-Data` folder, on your own branch, after your commits are pushed (Step 5); it prints the address of your pull request. This way has **not yet been tried on a student's computer**: guide 4 (Step 3), on github.com, is the route that has been tested step by step. Whichever way you use, the base must be `develop`.
+The last row uses the `gh` command, which guide 2 installed and signed in to GitHub in its Step 8. Run it from the `NSDF-Data` folder, on your own branch, after your commits are pushed (Step 5); it prints the address of your pull request. This way has **not yet been tried on a student's computer**: guide 7 (Step 3), on github.com, is the route that has been tested step by step. Whichever way you use, the base must be `develop`.
 
 ## When something looks wrong
 
@@ -1172,13 +1193,15 @@ The last row uses the `gh` command, which guide 1 installed and signed in to Git
 | A question about staging everything and committing | Nothing is staged yet. | **Cancel**, then stage your files with **+** (Step 4). |
 | **Sync Changes** shows a down-arrow number as well as an up-arrow number | There are newer commits on your branch on GitHub: your lead merged the project's newest changes into it. | Check the branch name, click **Sync Changes**, and click **OK** on the question (Step 5). |
 | VS Code says there are merge conflicts, or lists files under **Merge Changes** | Git cannot combine two changes by itself. Nothing has been sent to GitHub. | Stop. Do not edit anything. Press `@MOD@+Shift+P`, run `Git: Abort Merge`{.cmd}, and send your lead a screenshot. |
+| The notebook says **Select Kernel**, or the first cell fails with `ModuleNotFoundError` | The notebook is not using the `darkmatter_cli_env` environment. | Click the kernel name at the top right and choose **Python Environments**, then **darkmatter_cli_env** (Step 8). |
+| `darkmatter_cli_env` is not in the kernel list | VS Code has not noticed the environment yet. | `@MOD@+Shift+P`, run `Developer: Reload Window`{.cmd}, and look again. If it is still missing, run the `ipykernel install` line of the setup guide (Step 7) again. |
 | Two versions of a file side by side | A comparison (a "diff"). VS Code shows it whenever you click a changed file. It is not a conflict. | Nothing: close it, or go on. A real conflict is announced as in the row above. |
 | `Git: Merge...`{.cmd} finishes and nothing seems to have happened | You already had the newest changes. VS Code says nothing when there is nothing to merge. | Look at the big button (Step 6). No number means you were up to date. |
 | "Make sure you configure your user.name and user.email", or a permission error | Git does not know your name, or you are not signed in to GitHub. | Setup guide, Step 8. Never type your GitHub password into VS Code. |
 
 ## Session Info
 
-Guide version 6, 28 October 2026, @NAME@ edition. Version 6 adds, for Linux, a way to install VS Code without administrator rights (the `.tar.gz` file); that route has not been tried on a real Linux computer. Kitty Mickelson went through the steps on Ubuntu, where they already use Git through VS Code, on 15 October and found them accurate; version 4 follows their review. The Git steps were also checked in a browser version of VS Code on a test copy of the project, on Windows (commit, the branch list, the merge list, and installing the extension). The names of the commands (`Git: Fetch`, `Git: Merge...`, `Git: Abort Merge`) were checked against VS Code 1.141. The **Sync Changes** question and the way out of a conflict were written from VS Code's documentation and have not been tried on a real conflict. The install on a computer that does not have VS Code yet, the sign-in, and the pull-request part have not been tried on a student's computer. Please tell the project lead where a step was unclear.
+Guide version 8, 19 November 2026, @NAME@ edition. Version 8 adds Step 8, running notebooks in VS Code; it was written from the documentation of the Jupyter and Python extensions and has not been tried on a student's computer. Version 6 adds, for Linux, a way to install VS Code without administrator rights (the `.tar.gz` file); that route has not been tried on a real Linux computer. Kitty Mickelson went through the steps on Ubuntu, where they already use Git through VS Code, on 15 October and found them accurate; version 4 follows their review. The Git steps were also checked in a browser version of VS Code on a test copy of the project, on Windows (commit, the branch list, the merge list, and installing the extension). The names of the commands (`Git: Fetch`, `Git: Merge...`, `Git: Abort Merge`) were checked against VS Code 1.141. The **Sync Changes** question and the way out of a conflict were written from VS Code's documentation and have not been tried on a real conflict. The install on a computer that does not have VS Code yet, the sign-in, and the pull-request part have not been tried on a student's computer. Please tell the project lead where a step was unclear.
 
 ## Where to get help
 
